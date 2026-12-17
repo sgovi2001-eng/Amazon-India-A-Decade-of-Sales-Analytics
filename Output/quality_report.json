@@ -1,0 +1,90 @@
+{
+  "input_files": {
+    "amazon_india_2015.csv": 33165,
+    "amazon_india_2016.csv": 55275,
+    "amazon_india_2017.csv": 77385,
+    "amazon_india_2018.csv": 99495,
+    "amazon_india_2019.csv": 121605,
+    "amazon_india_2020.csv": 143715,
+    "amazon_india_2021.csv": 138187,
+    "amazon_india_2022.csv": 132660,
+    "amazon_india_2023.csv": 127132,
+    "amazon_india_2024.csv": 121605,
+    "amazon_india_2025.csv": 77385
+  },
+  "source_rows": 1127609,
+  "output_rows": 1127609,
+  "slash_dates_day_first_inferred": 24757,
+  "slash_dates_month_first_unambiguous": 16466,
+  "ambiguous_slash_dates_month_first_assumed": 26670,
+  "duplicate_transaction_id_rows": 0,
+  "unparseable_order_dates": 0,
+  "source_year_mismatch_rows": 0,
+  "output_missing_cells": 1380895,
+  "festival_flag_name_conflicts_before_policy": 0,
+  "festival_flag_name_conflicts_after_policy": 0,
+  "category_values": {
+    "Electronics": 1127391,
+    "Electronics & Accessories": 218
+  },
+  "calendar_year_row_counts": [
+    {
+      "year": 2015,
+      "rows": 33165
+    },
+    {
+      "year": 2016,
+      "rows": 55275
+    },
+    {
+      "year": 2017,
+      "rows": 77385
+    },
+    {
+      "year": 2018,
+      "rows": 99495
+    },
+    {
+      "year": 2019,
+      "rows": 121605
+    },
+    {
+      "year": 2020,
+      "rows": 143715
+    },
+    {
+      "year": 2021,
+      "rows": 138187
+    },
+    {
+      "year": 2022,
+      "rows": 132660
+    },
+    {
+      "year": 2023,
+      "rows": 127132
+    },
+    {
+      "year": 2024,
+      "rows": 121605
+    },
+    {
+      "year": 2025,
+      "rows": 77385
+    }
+  ],
+  "product_catalog": {
+    "catalog_rows": 2004,
+    "catalog_duplicate_product_ids": 0,
+    "transaction_rows_without_catalog_match": 0
+  },
+  "amount_outlier_rows_flagged_not_removed": 67576,
+  "notes": [
+    "Slash-formatted dates include both DD/MM/YYYY and MM/DD/YYYY conventions. Unambiguous values are parsed from the component greater than 12; rows where both components are 1-12 are assigned month-first because their source convention cannot be determined from the value alone.",
+    "Missing values are preserved; no blanket median/mode imputation is applied.",
+    "Calendar fields are derived from order_date. Source year disagreements are retained as source_order_year/source_year_mismatch for investigation.",
+    "Festival names are nulled for rows explicitly marked non-festival.",
+    "Amount outliers are flagged and retained.",
+    "Review duplicate IDs, date disagreements, product matches, and source definitions before publishing metrics."
+  ]
+}
