@@ -1,0 +1,63 @@
+-- MySQL 8+ schema. Load products first, then transactions.
+CREATE DATABASE IF NOT EXISTS amazon_india_analytics;
+USE amazon_india_analytics;
+
+CREATE TABLE IF NOT EXISTS products (
+  product_id VARCHAR(32) PRIMARY KEY,
+  product_name VARCHAR(255),
+  category VARCHAR(100),
+  subcategory VARCHAR(100),
+  brand VARCHAR(100),
+  base_price_2015 DECIMAL(14,2),
+  weight_kg DECIMAL(10,3),
+  rating DECIMAL(3,2),
+  is_prime_eligible BOOLEAN,
+  launch_year SMALLINT,
+  model VARCHAR(150)
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  transaction_id VARCHAR(40) PRIMARY KEY,
+  order_date DATE NOT NULL,
+  customer_id VARCHAR(40),
+  product_id VARCHAR(32),
+  product_name VARCHAR(255),
+  category VARCHAR(100),
+  subcategory VARCHAR(100),
+  brand VARCHAR(100),
+  original_price_inr DECIMAL(14,2),
+  discount_percent DECIMAL(7,3),
+  discounted_price_inr DECIMAL(14,2),
+  quantity INT,
+  subtotal_inr DECIMAL(16,2),
+  delivery_charges DECIMAL(12,2),
+  final_amount_inr DECIMAL(16,2),
+  customer_city VARCHAR(100),
+  customer_state VARCHAR(100),
+  customer_tier VARCHAR(50),
+  customer_spending_tier VARCHAR(50),
+  customer_age_group VARCHAR(30),
+  payment_method VARCHAR(60),
+  delivery_days DECIMAL(8,2),
+  delivery_type VARCHAR(50),
+  is_prime_member BOOLEAN,
+  is_festival_sale BOOLEAN,
+  festival_name VARCHAR(100),
+  customer_rating DECIMAL(3,2),
+  return_status VARCHAR(40),
+  order_month TINYINT,
+  order_year SMALLINT,
+  order_quarter TINYINT,
+  product_weight_kg DECIMAL(10,3),
+  is_prime_eligible BOOLEAN,
+  product_rating DECIMAL(3,2),
+  source_file VARCHAR(100),
+  source_order_year SMALLINT,
+  source_year_mismatch BOOLEAN,
+  amount_outlier_flag BOOLEAN,
+  INDEX idx_txn_date (order_date),
+  INDEX idx_txn_state (customer_state),
+  INDEX idx_txn_category (category),
+  INDEX idx_txn_customer (customer_id),
+  CONSTRAINT fk_transaction_product FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
